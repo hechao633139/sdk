@@ -1,0 +1,23 @@
+gradle.beforeProject { p ->
+    if (p.path == ":app") {
+        p.pluginManager.withPlugin("com.android.application") {
+            def androidExt = p.extensions.getByName("android")
+            androidExt.productFlavors.all { flavor ->
+                if (flavor.name == "huawei") {
+                    flavor.buildConfigField "String", "CHANNEL", "\"huawei\""
+                    flavor.manifestPlaceholders["channel"] = "huawei"
+                }
+            }
+        }
+    }
+    if (p.path == ":sdk-core") {
+        p.pluginManager.withPlugin("com.android.library") {
+            def androidExt = p.extensions.getByName("android")
+            androidExt.productFlavors.all { flavor ->
+                if (flavor.name == "huawei") {
+                    flavor.buildConfigField "String", "SDK_IMPL_CLASS", "\"com.sdk.core.HuaweiChannelSdk\""
+                }
+            }
+        }
+    }
+}
